@@ -1,0 +1,9 @@
+@page "/event-card"
+<h3>Event Details</h3>
+<div class="card p-3">
+    <p><strong>Event:</strong> @EventName</p>
+    <input @bind="EventName" class="form-control" placeholder="Change event name..." />
+</div>
+@code {
+    private string EventName { get; set; } = "Global AI Summit 2026";
+}

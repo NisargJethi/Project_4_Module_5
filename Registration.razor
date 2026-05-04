@@ -1,0 +1,15 @@
+@page "/registration"
+@using System.ComponentModel.DataAnnotations
+
+<EditForm Model="@reg" OnValidSubmit="Save">
+    <DataAnnotationsValidator />
+    <InputText @bind-Value="reg.UserEmail" class="form-control" placeholder="Email" />
+    <ValidationMessage For="() => reg.UserEmail" />
+    <button type="submit" class="btn btn-primary mt-2">Register</button>
+</EditForm>
+
+@code {
+    private RegModel reg = new();
+    void Save() => Console.WriteLine("Registered!");
+    class RegModel { [Required, EmailAddress] public string UserEmail { get; set; } }
+}
